@@ -133,26 +133,27 @@ animation:flick 1.6s ease-in-out infinite alternate;transition:opacity .7s,trans
    fpF / fpB = optional focal point (CSS object-position) for the front / back photo, e.g. '50% 20%' keeps more of the top. */
 
 const TILES=[
- {center:true,label:'his Love 💘',front:'assets/center-front.webp',back:'assets/center-back.webp',of:'Manish-Centre.jpg',ob:'flip_center_back.jpg',fpF:'50% 10%'},
- {phase:90,label:'his parents ✨',front:'assets/parents-front.webp',back:'assets/parents-back.webp',of:'Manish-chhota-majdur.jpg',ob:'Flip_manish-family.jpg',fitB:'contain'},
- {phase:30,label:'his Pikachu 🐦‍🔥',front:'assets/swati-front.webp',back:'assets/swati-back.webp',of:'Manish-Ethnic.jpg',ob:'flip-manish-swati.jpg'},
- {phase:330,label:'his Trio 🙈',front:'assets/siblings-front.webp',back:'assets/siblings-back.webp',of:'manish_trophy-boy.jpg',ob:'Flip_manish-legendary-trio.jpeg'},
- {phase:270,label:'his friends 🍆',front:'assets/friends-front.webp',back:'assets/friends-back.webp',of:'manish-bday-look.jpg',ob:'flip-manish-us.jpg',fpF:'50% 30%',fpB:'50% 15%'},
- {phase:210,label:'his favorite Didi 🌟',front:'assets/vandana-front.webp',back:'assets/vandana-back.webp',of:'Manish-sukha-pehelwan.jpg',ob:'flip-manish-vandana.jpg',fpB:'40% 50%'},
- {phase:150,label:'his Doraemon 🐱',front:'assets/aditi-front.webp',back:'assets/aditi-back.webp',of:'Manish-SIH-Buddy.jpg',ob:'flip-manish-aditi.jpeg',fpF:'0% 50%'},
+ {center:true,label:'his Love 💘',front:'assets/center-front.webp',back:'assets/center-back.webp',of:'Manish-Centre.jpg',ob:'flip_center_back.jpg',fpF:'50% 10%',capF:'Og Pose'},
+ {phase:90,label:'his parents ✨',front:'assets/parents-front.webp',back:'assets/parents-back.webp',of:'Manish-chhota-majdur.jpg',ob:'Flip_manish-family.jpg',fitB:'contain',capF:"Aee Mistrii"},
+ {phase:30,label:'his Pikachu 🐦‍🔥',front:'assets/swati-front.webp',back:'assets/swati-back.webp',of:'Manish-Ethnic.jpg',ob:'flip-manish-swati.jpg',capF:"Ethnic Look"},
+ {phase:330,label:'his Trio 🙈',front:'assets/siblings-front.webp',back:'assets/siblings-back.webp',of:'manish_trophy-boy.jpg',ob:'Flip_manish-legendary-trio.jpeg',capF:"Jaan of the Hostel, deserves all Trophies"},
+ {phase:270,label:'his friends 🍆',front:'assets/friends-front.webp',back:'assets/friends-back.webp',of:'manish-bday-look.jpg',ob:'flip-manish-us.jpg',fpF:'50% 30%',fpB:'50% 15%',capF:"Ye alien kon h re baba"},
+ {phase:210,label:'his favorite Didi 🌟',front:'assets/vandana-front.webp',back:'assets/vandana-back.webp',of:'Manish-sukha-pehelwan.jpg',ob:'flip-manish-vandana.jpg',fpB:'40% 50%',capF:'Sookha Pehelwan'},
+ {phase:150,label:'his Doraemon 🐱',front:'assets/aditi-front.webp',back:'assets/aditi-back.webp',of:'Manish-SIH-Buddy.jpg',ob:'flip-manish-aditi.jpeg',fpF:'0% 50%',capF:'SIH Buddy'},
 ];
 
 /* ============ 2. GEOMETRY ============ */
 const D=Math.PI/180, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>t*t*(3-2*t), damp=(r,dt)=>1-Math.exp(-r*dt), easeIO=p=>p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;
-const TUNE={orbitSpeed:32,tilt:52,spinMin:48,spinMax:150,holdMs:420,orbitHoverDelayMs:1100,slop:10};
+const TUNE={orbitSpeed:32,tilt:58,spinMin:48,spinMax:150,holdMs:420,orbitHoverDelayMs:500,slop:10};
 let G={};
 function measure(W,H){ // everything derives from one unit: tile width
   // portrait/narrow: hexagon with vertices top and bottom. wide: rotated 30deg and stretched sideways,
   // which needs far less height, so the tiles can be larger. Whichever gives the bigger tile wins.
   const sy=clamp(1+(H/W-1)*.3,1,1.4);
   const nar=Math.min(W/4.4,H/(3.5*sy+1.3)), wid=Math.min(W/6.5,H/4), wide=wid>nar;
-  const tw=Math.min(wide?wid:nar,320), Ro=tw*1.75;
+  const tw = Math.min(wide ? wid : nar, 320);
+  const Ro = tw * (wide ? 2.25 : 1.75);
   return {tw,th:tw*1.25,cw:tw*1.5,ch:tw*1.65,zl:tw*.34,persp:Math.max(W,H)*1.5,
     wide,Ro,Rx:wide?tw*2.7:Ro,Ry:wide?tw*1.56:Ro*sy,rot:wide?30:0};
 }
@@ -192,7 +193,10 @@ const blow=()=>{if(!wished)return;
 lclose.addEventListener('click',closeLetter);
 /* ---- gallery lightbox: the ORIGINAL photos, fetched lazily from the repo only when shown ---- */
 const ORIG_BASE='https://raw.githubusercontent.com/Mystify7777/greetings/main/apps/manish/assets/';
-const GALLERY=TILES.flatMap(c=>[{file:c.of,cap:'Manish'},{file:c.ob,cap:`Manish with ${c.label}`}]);
+const GALLERY=TILES.flatMap(c=>[
+  {file:c.of,cap:c.capF||'Manish'},
+  {file:c.ob,cap:c.capB||`Manish with ${c.label}`}
+]);
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbLoad=document.getElementById('lb-load'),lbCap=document.getElementById('lb-cap'),lbCount=document.getElementById('lb-count'),lbX=lb.querySelector('.lb-x');
 let gi=0,gTok=0,gBack=null;
 function showPhoto(i){
