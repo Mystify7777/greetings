@@ -1,1 +1,98 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aadi's Birthday | Aryan</title><style>*{box-sizing:border-box}body{margin:0;background:#171022;color:#fff8e8;font:18px system-ui,sans-serif;text-align:center}header{min-height:85vh;display:grid;place-content:center;padding:32px;background:radial-gradient(ellipse at top,#722d83,transparent 65%),#171022}h1{font-size:clamp(64px,13vw,150px);line-height:.85;letter-spacing:-.07em;margin:25px 0;color:#ffda55;text-shadow:5px 5px #ef477c}h2{font-size:clamp(32px,6vw,60px);letter-spacing:-.04em}small{letter-spacing:.2em;text-transform:uppercase;color:#ffb7d5}button{border:0;border-radius:40px;padding:15px 25px;background:#ffda55;color:#21152d;font:bold 16px system-ui;cursor:pointer;margin:6px}section{max-width:1100px;margin:auto;padding:55px 20px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}figure{margin:0;background:#fff8e8;color:#25182e;padding:10px 10px 18px;border-radius:8px;transform:rotate(-1deg)}figure:nth-child(even){transform:rotate(1deg)}img{width:100%;height:320px;object-fit:cover;border-radius:4px;cursor:zoom-in}figcaption{font-weight:800;padding:12px 0 0}video{width:100%;max-height:420px;background:#000;border-radius:14px}.note{background:#ffda55;color:#24152c;border-radius:24px;padding:40px 20px;font-size:clamp(25px,5vw,50px);font-weight:900}footer{padding:40px;color:#d7b9de}dialog{background:#171022;border:0;color:white;max-width:95vw}dialog img{height:auto;max-height:80vh;object-fit:contain}.conf{position:fixed;top:-20px;pointer-events:none;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}@media(prefers-reduced-motion:reduce){.conf{display:none}}</style></head><body><header><small>19 December 2026 • A national emergency</small><h1>HAPPY<br>BIRTHDAY<br>AADI!</h1><p>Another year older. Software update pending. 💀</p><div><button onclick="party();music()">🎉 Start the chaos</button><button id="sound" onclick="music()">🎵 Funky beat</button></div><p>Made with love & questionable intentions by Aryan.</p></header><section><small>Exhibit A</small><h2>The Aadi archives 📸</h2><div class="gallery"><figure><img loading="lazy" src="assets/image(20261218-121536).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>Main character energy</figcaption></figure><figure><img loading="lazy" src="assets/image(20261218-121536-22384280).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>Bro thinks he is the CEO</figcaption></figure><figure><img loading="lazy" src="assets/image(20261218-121536-44768837).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>Certified legend</figcaption></figure><figure><img loading="lazy" src="assets/image(20261218-121625).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>No thoughts, just vibes</figcaption></figure><figure><img loading="lazy" src="assets/image(20261218-121625-96784897).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>LinkedIn vs reality</figcaption></figure><figure><img loading="lazy" src="assets/image(20261218-121739).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>Limited edition human</figcaption></figure><figure><img loading="lazy" src="assets/image(20261218-121739-64762534).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>Aura points: unlimited</figcaption></figure><figure><img loading="lazy" src="assets/image(3).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>The camera survived</figcaption></figure><figure><img loading="lazy" src="assets/image(4).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>Official birthday evidence</figcaption></figure><figure><img loading="lazy" src="assets/image(5).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>Too cool for the group chat</figcaption></figure><figure><img loading="lazy" src="assets/image(8).webp" alt="Birthday memory" onclick="zoom(this)"><figcaption>Aadi cinematic universe</figcaption></figure></div></section><section><small>Exhibit B</small><h2>Unreleased footage 🎬</h2><div class="gallery"><video controls playsinline preload="metadata" src="assets/video(1).mp4"></video><video controls playsinline preload="metadata" src="assets/video(2).mp4"></video><video controls playsinline preload="metadata" src="assets/video(3).mp4"></video><video controls playsinline preload="metadata" src="assets/video(4).mp4"></video><video controls playsinline preload="metadata" src="assets/video.mp4"></video></div></section><section><div class="note">Happy Birthday Beta...<br>100 dollar bhej dena. 💸<p style="font-size:20px">— Aryan</p><button style="background:#25182e;color:white" onclick="party();this.textContent='Payment pending forever 😂'">Accept birthday invoice</button></div><p>Jokes apart, stay happy, keep winning and never stop being you, bro. ❤️</p></section><footer>Made for Aadi • 100% friendship • 0% refund</footer><dialog id="viewer" onclick="this.close()"><img id="large" alt="Enlarged memory"><p>Tap to close</p></dialog><script>function zoom(el){large.src=el.src;viewer.showModal()}function party(){for(let i=0;i<90;i++){let e=document.createElement('span');e.className='conf';e.textContent=['🎉','✨','💸','🎈'][i%4];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*1.5+'s';document.body.append(e);setTimeout(()=>e.remove(),5000)}}let ctx,timer,step=0;function music(){if(timer){clearInterval(timer);timer=null;sound.textContent='🎵 Funky beat';return}ctx=ctx||new AudioContext();ctx.resume();sound.textContent='🔇 Stop beat';timer=setInterval(()=>{let t=ctx.currentTime;let o=ctx.createOscillator(),g=ctx.createGain();o.type=step%4===0?'sine':'triangle';o.frequency.value=[110,165,130,196,110,220,147,165][step++%8];g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(ctx.destination);o.start();o.stop(t+.18)},180)}document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>{if(timer)music();document.querySelectorAll('video').forEach(w=>{if(w!==v)w.pause()})}));</script></body></html>
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Happy birthday, Aadi! • From Aryan</title>
+<style>
+#tape{width:max-content} .stack{flex-shrink:0} @media(max-height:520px) and (orientation:landscape){main section{flex-direction:row;gap:6vw}main article{width:45vw}main article h2{font-size:9vh}main .stack{width:44vh}}
+*{box-sizing:border-box}body{margin:0;--ink:#171421;--milk:#fff7df;--pink:#ff95cd;--sun:#ffdf38;--blue:#3633df;color:var(--ink);font: bold 18px Arial,sans-serif;background:var(--milk)}
+button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none}button,.pill{display:inline-block;background:var(--sun);border:2px solid var(--ink);border-radius:40px;padding:13px 22px;box-shadow:4px 4px var(--ink)}button:active,.pill:active{translate:3px 3px;box-shadow:none}
+nav,section,header,footer{display:flex;align-items:center;justify-content:center}
+nav{position:absolute;top:0;width:100%;justify-content:space-between;padding:22px 6%;z-index:4;color:white}small,nav,.label{font:bold 14px monospace;letter-spacing:1px;text-transform:uppercase}nav button{background:var(--milk);color:var(--ink);padding:10px 17px}
+header{background:radial-gradient(#ffffff22 1px,transparent 1.5px) 0 0/18px 18px,var(--blue);color:var(--milk);min-height:100svh;padding:100px 5% 75px;gap:7vw;overflow:hidden}
+h1,h2{font:1000 clamp(70px,10vw,164px)/.86 Arial,sans-serif;letter-spacing:-.085em;margin:22px 0 35px;-webkit-text-stroke:.02em}h1{transform:rotate(-4deg);text-shadow:.035em .04em var(--ink)}strong{font-size:1.38em;color:var(--sun)}.pill{color:var(--ink)}.print{background:#fffdf6;padding:14px;border:2px solid var(--ink);border-radius:3px;box-shadow:7px 8px var(--ink);color:var(--ink);text-align:center}
+.print img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;margin-bottom:14px;cursor:zoom-in}
+#cover{position:relative;width:min(30vw,420px);transform:rotate(8deg);font:italic bold 22px Georgia}
+#cover:before,.stack:before{content:"";position:absolute;width:45%;height:39px;top:-20px;left:27%;background:#ffafdbe8;transform:rotate(-6deg);z-index:12;pointer-events:none}
+svg{position:absolute;width:34%;left:-18%;bottom:6%;transform:rotate(-20deg)}
+.star{position:absolute;right:-13%;top:-16%;color:var(--sun);font-size:clamp(85px,10vw,155px);-webkit-text-stroke:2px var(--ink)}
+aside{text-align:center;overflow:hidden;background:var(--pink);border-block:3px solid;white-space:nowrap;padding:15px 0;font-size:24px}
+main{height:550svh;background:repeating-linear-gradient(transparent 0 35px,#4156af22 35px 36px)}
+section{height:100svh;position:sticky;top:0;gap:10vw;overflow:hidden}
+article{width:36vw}h2{font-size:clamp(54px,7vw,110px)}#caption{min-height:3em;font-size:clamp(19px,2vw,34px);letter-spacing:-.04em}
+.stack{width:min(32vw,46vh,425px);position:relative;aspect-ratio:4/5}
+.stack button{position:absolute;inset:0;width:100%;height:100%;transform-origin:bottom left;padding:12px}.stack img{height:100%;margin:0;object-fit:contain;background:#161321}
+#reels,footer{text-align:center;padding:85px 5%}#reels{background:var(--ink);color:var(--milk)}video{width:min(100%,780px);height:54svh;background:black;border:2px solid var(--milk);border-radius:16px;display:block;margin:30px auto}
+#tabs button{color:var(--ink);margin:4px;background:var(--milk);padding:12px 15px}#tabs [aria-pressed=true]{background:var(--pink);transform:rotate(-8deg)}
+footer{flex-direction:column;min-height:95svh;background:var(--pink)}footer p{max-width:500px;line-height:1.5}dialog{background:var(--milk);text-align:center;border:3px solid;padding:20px;max-width:94vw}dialog::backdrop{background:#100923df}dialog img{display:block;max-width:82vw;max-height:72svh;margin:0 auto 15px}
+#progress{position:fixed;top:0;height:5px;background:var(--sun);z-index:8}
+@media(max-width:740px){
+header,section{flex-direction:column;text-align:center;gap:38px}header{padding:88px 0 42px}h1{font-size:min(16vw,9svh);margin:12px 0 24px}#cover{width:min(53vw,28svh);font-size:16px;padding:8px}#cover img{margin-bottom:6px}nav{font-size:11px;padding:14px 5%}section{flex-direction:column-reverse;gap:30px}article{width:91%}.stack{width:min(66vw,36svh)}h2{font-size:12vw;margin:14px 0}article h2{font-size:min(10vw,6svh)}#caption{margin:10px auto;min-height:2.4em}button,.pill{padding:11px 18px;font-size:16px}}
+</style>
+<div id=progress></div><nav>★ Aryan presents <button id=sound>♫ Beat off</button></nav>
+<header><div><small>19 • DEC • 2026</small><h1>Happy<br>Birthday,<br><strong>Aadi!</strong></h1><a class=pill href="#album">Scroll for the evidence ↓</a></div>
+<div class=print id=cover><span class=star>✦</span><img id=hero alt="Aadi in sunglasses" tabindex=0>Birthday boy, apparently.
+<svg viewBox="0 0 100 100" aria-hidden=true><circle cx="50" cy="50" r="48" fill="#ffdf38" stroke="#171421" stroke-width="3"/><ellipse cx="35" cy="36" rx="5" ry="13"/><ellipse cx="64" cy="36" rx="5" ry="13"/><path d="M16 54 Q49 111 84 54 M11 58l10-8 M79 50l10 8" fill="none" stroke="black" stroke-width="4"/></svg></div></header>
+<aside><div id=tape></div></aside>
+<main id=album><section><article><small id=count></small><h2>Camera roll<br>ki kahaani.</h2><p id=caption></p><button id=prev aria-label="Previous photo">←</button> <button id=next>Next photo →</button> <a href="#reels">Clips ↓</a></article><div class=stack id=stack></div></section></main>
+<div id=reels><small>ARYAN FILMS • 5 SHORTS</small><h2>Director’s cut.</h2><video id=movie controls playsinline preload=metadata></video><div id=tabs></div></div>
+<footer><small>One last thing, bhai...</small><h2>Happy birthday<br>Beta..</h2><p>Tere saath normal si train ride bhi story ban jaati hai. Aise hi haste reh, aur meri gallery bharte reh. ❤️<br>— Aryan</p><button id=gift>Open your gift ✦</button></footer>
+<dialog id=modal><div id=inside></div><button onclick="modal.close()">Close ×</button></dialog>
+<script>
+const files=["assets/image(20261218-121536).webp","assets/image(20261218-121536-22384280).webp","assets/image(20261218-121536-44768837).webp","assets/image(20261218-121625).webp","assets/image(20261218-121625-96784897).webp","assets/image(20261218-121739).webp","assets/image(20261218-121739-64762534).webp","assets/image(3).webp","assets/image(4).webp","assets/image(5).webp","assets/image(8).webp","assets/video(1).mp4","assets/video(2).mp4","assets/video(3).mp4","assets/video(4).mp4","assets/video.mp4"];
+const memories=[
+[3,'Mummy ne bola ek decent photo bhej.'],
+[2,'Aur ye hai woh photo jo doston ko mili.'],
+[4,'Train mein seat mili toh bhai ne throne bana liya.'],
+[6,'Do log. Ek laptop. Charger kiske paas hai?'],
+[0,'“Bhai, bas 5 minute ka break.”'],
+[1,'3 ghante baad… break abhi bhi chal raha hai.'],
+[8,'Raat ke 2 baje concert shuru.'],
+[9,'Audience ek hi thi. Woh bhi video bana rahi thi.'],
+[7,'Photo delete karne bola tha? Oops.'],
+[10,'Chalo, ek achhi wali bhi rakh lete hain. ❤️']];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function zoom(img){inside.replaceChildren(img.cloneNode());modal.showModal()}
+hero.src=files[5];hero.onclick=()=>zoom(hero);hero.onkeydown=e=>{if(e.key==='Enter')zoom(hero)};
+tape.textContent='★   PARTY KAB HAI?     ✿   HAPPY BIRTHDAY AADI     '.repeat(12);
+const cards=memories.map(([n,c])=>{
+ const btn=document.createElement('button'),img=new Image();
+ btn.className='print';img.src=files[n];img.alt=c;btn.append(img);stack.append(btn);btn.onclick=()=>zoom(img);return btn
+});
+let index=0;
+function draw(){
+ const top=album.getBoundingClientRect().top;
+ const p=Math.min(9,Math.max(0,-top/(album.offsetHeight-album.firstElementChild.offsetHeight)*9));
+ index=Math.round(p);
+ progress.style.width=100*scrollY/(document.body.scrollHeight-innerHeight)+'%';
+ if(!reduced.matches){
+ cover.style.translate='0 '+Math.min(scrollY*.25,220)+'px';
+ tape.style.transform='translateX('+(-scrollY*.27)+'px)'
+ }
+ cards.forEach((b,i)=>{
+ const d=i-(reduced.matches?index:p),out=Math.max(0,-d);
+ b.style.visibility=d<=-1||d>3?'hidden':'visible';
+ b.style.zIndex=10-i;b.inert=i!==index;
+ b.style.transform='translate('+out*135+'%,'+(-out*42)+'%) rotate('+((i%2?4:-4)+out*32)+'deg) scale('+(1-Math.max(0,d)*.04)+')';
+ b.style.opacity=Math.max(0,1-out*1.35);
+ });
+ count.textContent='PRINT '+String(index+1).padStart(2,'0')+' / 10';
+ caption.textContent=memories[index][1];prev.disabled=!index;next.textContent=index===9?'Watch clips ↓':'Next photo →';
+}
+function go(i){if(i>9)return reels.scrollIntoView();scrollTo(0,album.offsetTop+Math.max(0,i)*(album.offsetHeight-album.firstElementChild.offsetHeight)/9)}
+prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1);
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+function select(i){movie.src=files[11+i];Array.from(tabs.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+files.slice(11).forEach((_,i)=>{const b=document.createElement('button');b.textContent='0'+(i+1);b.onclick=()=>{select(i);movie.play().catch(()=>{})};tabs.append(b)});select(0);
+new IntersectionObserver(([e])=>{if(!e.isIntersecting)movie.pause()}).observe(movie);
+let ctx,timer,step=0;
+function music(){if(timer){clearInterval(timer);timer=null;sound.textContent='♫ Beat off';return}ctx=ctx||new AudioContext();ctx.resume();sound.textContent='♫ Beat on';timer=setInterval(()=>{let t=ctx.currentTime;let o=ctx.createOscillator(),g=ctx.createGain();o.type=step%4===0?'sine':'triangle';o.frequency.value=[110,165,130,196,110,220,147,165][step++%8];g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(ctx.destination);o.start();o.stop(t+.18)},180)}document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>{if(timer)music();document.querySelectorAll('video').forEach(w=>{if(w!==v)w.pause()})}));
+sound.onclick=()=>{movie.pause();music()};
+gift.onclick=()=>{
+ inside.innerHTML='<small>GIFT RECEIPT • 001</small><h2>100 dollar<br>bhej dena.</h2><p>Delivery charge for all this pyaar.</p><button id=deal>Chai pe settle karein?</button><hr>';
+ modal.showModal();
+ deal.onclick=()=>{inside.innerHTML='<h2>Deal! ☕</h2><p>Chai teri, samose mere. Happy birthday, bhai!</p>'};
+ if(!reduced.matches)for(let i=0;i<70;i++){
+ const s=document.createElement('i');modal.append(s);s.style='position:fixed;pointer-events:none;width:9px;height:15px;top:-20px;left:'+Math.random()*100+'vw;background:'+['#ff95cd','#3633df','#ffdf38'][i%3];
+ s.animate([{transform:'none'},{transform:'translateY(110vh) rotate(630deg)'}],{duration:1500+Math.random()*1500,delay:Math.random()*500}).onfinish=()=>s.remove()
+ }
+};
+</script></html>
